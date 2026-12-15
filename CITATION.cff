@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article and this software release."
+title: "Analysis code for: Ultra-processed food intake, adiposity and the oro-gut microbiome in young adults"
+type: software
+version: 3.0.0
+license: MIT
+repository-code: "https://github.com/Colejp99/Ultra_processed_Foods"
+keywords: [ultra-processed food, NOVA, microbiome, mycobiome, metabolomics, young adults]
+authors:
+  - family-names: Patoine
+    given-names: Cole
+    affiliation: "The Gut Biome Lab, Florida State University"
+  - family-names: Noble
+    given-names: Patrick
+  - family-names: Schlotthauer
+    given-names: Emma
+  - family-names: Sarfert
+    given-names: Mallory
+  - family-names: Brown
+    given-names: Amber
+  - family-names: Chaudhary
+    given-names: Prem Prashant
+  - family-names: Kaur
+    given-names: Mahaldeep
+  - family-names: Myles
+    given-names: Ian A.
+  - family-names: Park
+    given-names: Gwoncheol
+  - family-names: Nagpal
+    given-names: Ravinder
+    affiliation: "The Gut Biome Lab, Florida State University"

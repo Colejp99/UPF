@@ -1,0 +1,151 @@
+id,description,file,query,column,published,tolerance,kind
+T1_bmi_p,Table 1 BMI Kruskal-Wallis P,Table1_tests.csv,"variable=='BMI, kg m-2'",p,0.039,0.0015,deterministic
+T1_edu_p,Table 1 education Fisher P,Table1_tests.csv,variable=='Highest education',p,0.038,0.0015,deterministic
+T1_race_p,Table 1 race/ethnicity Fisher P,Table1_tests.csv,variable=='Race and ethnicity',p,0.33,0.006,deterministic
+T1_food_p,Table 1 food security Fisher P,Table1_tests.csv,variable=='Food security',p,0.91,0.006,deterministic
+T1_cook_p,Table 1 cooking Fisher P,Table1_tests.csv,variable=='Cooks at home',p,0.083,0.0015,deterministic
+T1_ff_p,Table 1 fast food Fisher P,Table1_tests.csv,variable=='Fast food',p,0.12,0.006,deterministic
+life_ff,UPF vs fast-food frequency rho,01_lifestyle.csv,variable=='Fast food frequency',r,0.37,0.006,deterministic
+life_ff_p,UPF vs fast-food frequency P,01_lifestyle.csv,variable=='Fast food frequency',p,0.009,0.0006,deterministic
+life_cook,UPF vs cooking frequency rho,01_lifestyle.csv,variable=='Cooking at home (1 = daily)',r,0.34,0.006,deterministic
+life_energy_p,UPF vs energy intake P,01_lifestyle.csv,variable=='Energy intake',p,0.13,0.006,deterministic
+cohort_age,mean age,01_cohort_summary.csv,index==0,age_mean,21.1,0.06,deterministic
+cohort_bmi,mean BMI,01_cohort_summary.csv,index==0,bmi_mean,25.6,0.06,deterministic
+cohort_upf_med,median UPF %,01_cohort_summary.csv,index==0,upf_median,51.0,0.06,deterministic
+diet_r_Potassium,S1 Potassium correlation,S1_diet.csv,var=='Potassium',r,-0.63,0.006,deterministic
+diet_r_Magnesium,S1 Magnesium correlation,S1_diet.csv,var=='Magnesium',r,-0.53,0.006,deterministic
+diet_q_Magnesium,S1 Magnesium q,S1_diet.csv,var=='Magnesium',q,0.002,0.0015,deterministic
+diet_r_Vegetables,S1 Vegetables correlation,S1_diet.csv,var=='Vegetables',r,-0.44,0.006,deterministic
+diet_q_Vegetables,S1 Vegetables q,S1_diet.csv,var=='Vegetables',q,0.014,0.0015,deterministic
+diet_r_Zinc,S1 Zinc correlation,S1_diet.csv,var=='Zinc',r,-0.43,0.006,deterministic
+diet_q_Zinc,S1 Zinc q,S1_diet.csv,var=='Zinc',q,0.014,0.0015,deterministic
+diet_r_Folate,S1 Folate correlation,S1_diet.csv,var=='Folate',r,-0.42,0.006,deterministic
+diet_q_Folate,S1 Folate q,S1_diet.csv,var=='Folate',q,0.014,0.0015,deterministic
+diet_r_Choline,S1 Choline correlation,S1_diet.csv,var=='Choline',r,-0.41,0.006,deterministic
+diet_q_Choline,S1 Choline q,S1_diet.csv,var=='Choline',q,0.014,0.0015,deterministic
+diet_r_Fiber,S1 Fiber correlation,S1_diet.csv,var=='Fiber',r,-0.41,0.006,deterministic
+diet_q_Fiber,S1 Fiber q,S1_diet.csv,var=='Fiber',q,0.014,0.0015,deterministic
+diet_r_Iron,S1 Iron correlation,S1_diet.csv,var=='Iron',r,-0.41,0.006,deterministic
+diet_q_Iron,S1 Iron q,S1_diet.csv,var=='Iron',q,0.014,0.0015,deterministic
+diet_r_Protein (%E),S1 Protein (%E) correlation,S1_diet.csv,var=='Protein (%E)',r,-0.37,0.006,deterministic
+diet_q_Protein (%E),S1 Protein (%E) q,S1_diet.csv,var=='Protein (%E)',q,0.029,0.00174,deterministic
+diet_r_Phosphorus,S1 Phosphorus correlation,S1_diet.csv,var=='Phosphorus',r,-0.36,0.006,deterministic
+diet_q_Phosphorus,S1 Phosphorus q,S1_diet.csv,var=='Phosphorus',q,0.036,0.0021599999999999996,deterministic
+diet_r_Vitamin D,S1 Vitamin D correlation,S1_diet.csv,var=='Vitamin D',r,-0.35,0.006,deterministic
+diet_q_Vitamin D,S1 Vitamin D q,S1_diet.csv,var=='Vitamin D',q,0.036,0.0021599999999999996,deterministic
+diet_r_Added sugars (%E),S1 Added sugars (%E) correlation,S1_diet.csv,var=='Added sugars (%E)',r,0.29,0.006,deterministic
+diet_q_Added sugars (%E),S1 Added sugars (%E) q,S1_diet.csv,var=='Added sugars (%E)',q,0.092,0.00552,deterministic
+diet_r_HEI-2020,S1 HEI-2020 correlation,S1_diet.csv,var=='HEI-2020',r,-0.27,0.006,deterministic
+diet_q_HEI-2020,S1 HEI-2020 q,S1_diet.csv,var=='HEI-2020',q,0.11,0.0066,deterministic
+diet_r_Energy (kcal/d),S1 Energy (kcal/d) correlation,S1_diet.csv,var=='Energy (kcal/d)',r,0.22,0.006,deterministic
+diet_q_Energy (kcal/d),S1 Energy (kcal/d) q,S1_diet.csv,var=='Energy (kcal/d)',q,0.19,0.0114,deterministic
+diet_r_Refined grains,S1 Refined grains correlation,S1_diet.csv,var=='Refined grains',r,0.32,0.006,deterministic
+diet_q_Refined grains,S1 Refined grains q,S1_diet.csv,var=='Refined grains',q,0.061,0.0036599999999999996,deterministic
+diet_r_Legumes,S1 Legumes correlation,S1_diet.csv,var=='Legumes',r,-0.32,0.006,deterministic
+diet_q_Legumes,S1 Legumes q,S1_diet.csv,var=='Legumes',q,0.061,0.0036599999999999996,deterministic
+diet_r_Vitamin C,S1 Vitamin C correlation,S1_diet.csv,var=='Vitamin C',r,-0.28,0.006,deterministic
+diet_q_Vitamin C,S1 Vitamin C q,S1_diet.csv,var=='Vitamin C',q,0.098,0.00588,deterministic
+diet_r_Sodium,S1 Sodium correlation,S1_diet.csv,var=='Sodium',r,-0.04,0.006,deterministic
+diet_q_Sodium,S1 Sodium q,S1_diet.csv,var=='Sodium',q,0.85,0.051,deterministic
+diet_Qp_addsug,Added sugars ANOVA P,S1_diet.csv,var=='Added sugars (%E)',Q_p,0.001,0.0006,deterministic
+diet_Qp_fiber,Fiber quartile P,S1_diet.csv,var=='Fiber',Q_p,0.003,0.0006,deterministic
+diet_hei_p,HEI-2020 correlation P,S1_diet.csv,var=='HEI-2020',p,0.06,0.0015,deterministic
+body_r_BMI,S2 BMI correlation,S2_body_composition.csv,var=='BMI',r,0.46,0.006,deterministic
+body_q_BMI,S2 BMI q,S2_body_composition.csv,var=='BMI',q,0.013,0.0015,deterministic
+body_r_Weight,S2 Weight correlation,S2_body_composition.csv,var=='Weight',r,0.4,0.006,deterministic
+body_q_Weight,S2 Weight q,S2_body_composition.csv,var=='Weight',q,0.022,0.0015,deterministic
+body_r_Waist,S2 Waist correlation,S2_body_composition.csv,var=='Waist',r,0.37,0.006,deterministic
+body_q_Waist,S2 Waist q,S2_body_composition.csv,var=='Waist',q,0.029,0.00174,deterministic
+body_r_Hip,S2 Hip correlation,S2_body_composition.csv,var=='Hip',r,0.39,0.006,deterministic
+body_q_Hip,S2 Hip q,S2_body_composition.csv,var=='Hip',q,0.024,0.0015,deterministic
+body_r_Waist-to-height ratio,S2 Waist-to-height ratio correlation,S2_body_composition.csv,var=='Waist-to-height ratio',r,0.36,0.006,deterministic
+body_q_Waist-to-height ratio,S2 Waist-to-height ratio q,S2_body_composition.csv,var=='Waist-to-height ratio',q,0.031,0.0018599999999999999,deterministic
+body_r_Body fat %,S2 Body fat % correlation,S2_body_composition.csv,var=='Body fat %',r,0.34,0.006,deterministic
+body_q_Body fat %,S2 Body fat % q,S2_body_composition.csv,var=='Body fat %',q,0.04,0.0024,deterministic
+body_r_FMI,S2 FMI correlation,S2_body_composition.csv,var=='FMI',r,0.42,0.006,deterministic
+body_q_FMI,S2 FMI q,S2_body_composition.csv,var=='FMI',q,0.022,0.0015,deterministic
+body_r_Fat-free mass %,S2 Fat-free mass % correlation,S2_body_composition.csv,var=='Fat-free mass %',r,-0.34,0.006,deterministic
+body_q_Fat-free mass %,S2 Fat-free mass % q,S2_body_composition.csv,var=='Fat-free mass %',q,0.04,0.0024,deterministic
+body_r_Fat-free mass (kg),S2 Fat-free mass (kg) correlation,S2_body_composition.csv,var=='Fat-free mass (kg)',r,0.18,0.006,deterministic
+body_q_Fat-free mass (kg),S2 Fat-free mass (kg) q,S2_body_composition.csv,var=='Fat-free mass (kg)',q,0.28,0.016800000000000002,deterministic
+body_r_FFMI,S2 FFMI correlation,S2_body_composition.csv,var=='FFMI',r,0.27,0.006,deterministic
+body_q_FFMI,S2 FFMI q,S2_body_composition.csv,var=='FFMI',q,0.12,0.0072,deterministic
+body_r_Total body water (L),S2 Total body water (L) correlation,S2_body_composition.csv,var=='Total body water (L)',r,0.18,0.006,deterministic
+body_q_Total body water (L),S2 Total body water (L) q,S2_body_composition.csv,var=='Total body water (L)',q,0.28,0.016800000000000002,deterministic
+body_r_Extracellular fluid (L),S2 Extracellular fluid (L) correlation,S2_body_composition.csv,var=='Extracellular fluid (L)',r,0.16,0.006,deterministic
+body_q_Extracellular fluid (L),S2 Extracellular fluid (L) q,S2_body_composition.csv,var=='Extracellular fluid (L)',q,0.31,0.0186,deterministic
+body_r_Intracellular fluid (L),S2 Intracellular fluid (L) correlation,S2_body_composition.csv,var=='Intracellular fluid (L)',r,0.16,0.006,deterministic
+body_q_Intracellular fluid (L),S2 Intracellular fluid (L) q,S2_body_composition.csv,var=='Intracellular fluid (L)',q,0.31,0.0186,deterministic
+bmi_lo,BMI rho 95% CI lower,S2_body_composition.csv,var=='BMI',r_lo,0.19,0.006,deterministic
+bmi_hi,BMI rho 95% CI upper,S2_body_composition.csv,var=='BMI',r_hi,0.67,0.006,deterministic
+fmi_lo,FMI rho 95% CI lower,S2_body_composition.csv,var=='FMI',r_lo,0.14,0.006,deterministic
+bmi_Qp,BMI Kruskal-Wallis P,S2_body_composition.csv,var=='BMI',Q_p,0.039,0.0015,deterministic
+weight_Qp,Weight Kruskal-Wallis P,S2_body_composition.csv,var=='Weight',Q_p,0.014,0.0015,deterministic
+ecf_Qp,ECF Kruskal-Wallis P,S2_body_composition.csv,var=='Extracellular fluid (L)',Q_p,0.037,0.0015,deterministic
+sbp_r,SBP correlation,S2_cardiometabolic.csv,var=='Systolic BP',r,0.13,0.006,deterministic
+hr_r,Heart-rate correlation,S2_cardiometabolic.csv,var=='Heart rate',r,0.24,0.006,deterministic
+hba1c_r,HbA1c correlation,S2_cardiometabolic.csv,var=='HbA1c',r,0.32,0.006,deterministic
+hba1c_p,HbA1c correlation P,S2_cardiometabolic.csv,var=='HbA1c',p,0.035,0.0015,deterministic
+hba1c_q,HbA1c q,S2_cardiometabolic.csv,var=='HbA1c',q,0.14,0.006,deterministic
+hba1c_Qp,HbA1c Welch ANOVA P,S2_cardiometabolic.csv,var=='HbA1c',Q_p,0.25,0.006,deterministic
+gsrs_r,GSRS total rho,S2_behavior.csv,var=='GSRS total',r,0.36,0.006,deterministic
+gsrs_p,GSRS total P,S2_behavior.csv,var=='GSRS total',p,0.017,0.0015,deterministic
+abd_p,GSRS abdominal pain P,S2_behavior.csv,var=='GSRS abdominal pain',p,0.016,0.0015,deterministic
+gdst_r,GDST-25 r,S2_behavior.csv,var=='GDST-25',r,-0.35,0.006,deterministic
+gdst_p,GDST-25 P,S2_behavior.csv,var=='GDST-25',p,0.02,0.0015,deterministic
+who_Qp,WHO oral-health ANOVA P,S2_behavior.csv,var=='WHO oral health',Q_p,0.14,0.006,deterministic
+m_bmi,BMI slope per 10 pp,02_selected_models.csv,"model=='BMI per 10 pp | age, sex (primary)'",b,1.21,0.006,deterministic
+m_bmi_p,BMI slope P,02_selected_models.csv,"model=='BMI per 10 pp | age, sex (primary)'",p,0.011,0.0015,deterministic
+m_bmi51,"BMI slope, all completers",02_selected_models.csv,"model=='BMI per 10 pp | age, sex (all completers)'",b,0.86,0.006,deterministic
+m_bmi40,"BMI slope, BMI <= 40",02_selected_models.csv,"model=='BMI per 10 pp | age, sex (BMI <= 40)'",b,1.18,0.006,deterministic
+m_bmi_e_p,BMI slope + energy P,02_selected_models.csv,"model=='BMI per 10 pp | age, sex, energy'",p,0.011,0.0015,deterministic
+m_const,Constipation slope,02_selected_models.csv,"model=='GSRS constipation per 10 pp | age, sex'",b,0.29,0.006,deterministic
+m_const_p,Constipation slope P,02_selected_models.csv,"model=='GSRS constipation per 10 pp | age, sex'",p,0.009,0.0015,deterministic
+m_const_bmi,Constipation + BMI P,02_selected_models.csv,"model=='GSRS constipation per 10 pp | age, sex, BMI'",p,0.033,0.0015,deterministic
+m_const_fib,Constipation + fiber P,02_selected_models.csv,"model=='GSRS constipation per 10 pp | age, sex, fiber density'",p,0.017,0.0015,deterministic
+m_a1c_m1,"HbA1c slope | age, sex P",02_selected_models.csv,"model=='HbA1c per 10 pp | age, sex'",p,0.075,0.0015,deterministic
+m_a1c_m3,"HbA1c slope | age, sex, BMI P",02_selected_models.csv,"model=='HbA1c per 10 pp | age, sex, BMI'",p,0.13,0.006,deterministic
+m_jt,HbA1c Jonckheere-Terpstra P,02_selected_models.csv,"model=='HbA1c Jonckheere-Terpstra (two-sided, 20,000 permutations)'",p,0.064,0.004,monte_carlo
+m_loo_lo,"HbA1c leave-one-out P, lowest",02_selected_models.csv,"model=='HbA1c leave-one-out P range, slope | age, sex'",lo,0.023,0.0015,deterministic
+m_loo_hi,"HbA1c leave-one-out P, highest",02_selected_models.csv,"model=='HbA1c leave-one-out P range, slope | age, sex'",hi,0.16,0.006,deterministic
+m_addsug,Added sugars slope + energy,02_selected_models.csv,"model=='Added sugars per 10 pp | age, sex, energy'",b,1.3,0.06,deterministic
+met_age,Metabolome R2 age,07_metab_permanova.csv,factor=='Age',R2,0.07,0.0015,deterministic
+met_age_p,Metabolome P age,07_metab_permanova.csv,factor=='Age',p,0.004,0.003,monte_carlo
+met_bmi,Metabolome R2 BMI,07_metab_permanova.csv,factor=='BMI',R2,0.053,0.0015,deterministic
+met_upf,Metabolome R2 UPF,07_metab_permanova.csv,factor=='UPF%',R2,0.016,0.0015,deterministic
+met_upf_p,Metabolome P UPF,07_metab_permanova.csv,factor=='UPF%',p,0.73,0.03,monte_carlo
+met_shannon,Metabolome R2 gut Shannon,07_metab_permanova.csv,factor=='Gut bacterial Shannon',R2,0.053,0.0015,deterministic
+met_pc1,Metabolome PC1 variance,07_metab_pca.csv,pc=='PC1',var_explained,0.286,0.004,deterministic
+met_pc2,Metabolome PC2 variance,07_metab_pca.csv,pc=='PC2',var_explained,0.164,0.004,deterministic
+nb_gut,Gut fungal ASVs NB rate ratio,S3_fungal_richness.csv,"site=='gutITS' and model=='NB | log depth, age, sex'",RR,0.88,0.006,deterministic
+nb_gut_p,Gut fungal NB P,S3_fungal_richness.csv,"site=='gutITS' and model=='NB | log depth, age, sex'",p,0.008,0.0015,deterministic
+nb_gut_fib,Gut fungal NB + fiber,S3_fungal_richness.csv,"site=='gutITS' and model=='NB | log depth, age, sex, fiber density (per SD)'",RR,0.86,0.006,deterministic
+nb_gut_hei,Gut fungal NB + HEI,S3_fungal_richness.csv,"site=='gutITS' and model=='NB | log depth, age, sex, HEI-2020 (per SD)'",RR,0.86,0.006,deterministic
+nb_oral,Oral fungal NB rate ratio,S3_fungal_richness.csv,"site=='oralITS' and model=='NB | log depth, age, sex'",RR,0.98,0.006,deterministic
+lost_gut,"Gut ITS samples lost at 1,000 reads, Fisher P",S3_fungal_richness.csv,site=='gutITS' and model.str.startswith('Fisher'),p,0.019,0.0015,deterministic
+chao_gut,Gut fungal Chao1 rho,S3_alpha.csv,site=='gutITS' and index=='chao1',r,-0.42,0.006,monte_carlo
+chao_gut_q,Gut fungal Chao1 q,S3_alpha.csv,site=='gutITS' and index=='chao1',q,0.075,0.006,monte_carlo
+perm_gut,Gut bacteria Bray-Curtis UPF R2,S4_beta.csv,"site=='gut16S' and distance=='braycurtis' and model=='UPF% | age, sex (M1)' and term=='upf10'",R2,0.038,0.0015,monte_carlo
+perm_gut_p,Gut bacteria Bray-Curtis UPF P,S4_beta.csv,"site=='gut16S' and distance=='braycurtis' and model=='UPF% | age, sex (M1)' and term=='upf10'",p,0.026,0.004,monte_carlo
+perm_gut_ait,Gut bacteria Aitchison UPF R2,S4_beta.csv,"site=='gut16S' and distance=='aitchison' and model=='UPF% | age, sex (M1)' and term=='upf10'",R2,0.027,0.0015,deterministic
+perm_oral,Oral bacteria Bray-Curtis UPF R2,S4_beta.csv,"site=='oral16S' and distance=='braycurtis' and model=='UPF% | age, sex (M1)' and term=='upf10'",R2,0.031,0.0015,monte_carlo
+feast_p,FEAST own vs null Wilcoxon P,09_source_tracking_tests.csv,measure=='feast_oral' and test.str.startswith('Wilcoxon'),p,0.33,0.03,monte_carlo
+feast_rho,FEAST own oral vs UPF rho,09_source_tracking_tests.csv,measure=='feast_oral' and test=='Spearman with UPF%',stat,0.17,0.02,monte_carlo
+q1_p05,Q1 vs rest: genera with P < 0.05,06b_summary.csv,contrast=='Q1 vs rest',n_p05,25,0.5,deterministic
+q4_p05,Q4 vs rest: genera with P < 0.05,06b_summary.csv,contrast=='Q4 vs rest',n_p05,7,0.5,deterministic
+pred_diet_q2,Diet block cross-validated Q2,08_prediction.csv,block=='Diet (positive control)',Q2,0.1,0.03,monte_carlo
+pred_diet_auc,Diet block ridge AUC,08_prediction.csv,block=='Diet (positive control)',AUC_ridge,0.8,0.03,monte_carlo
+pred_met_q2,Metabolome cross-validated Q2,08_prediction.csv,block=='Fecal metabolome',Q2,-0.17,0.03,monte_carlo
+beta_gutITS_bc_q,Gut fungi Bray-Curtis quartile R2,S4_beta.csv,"site=='gutITS' and distance=='braycurtis' and model=='Quartile (unadjusted)' and term=='Q'",R2,0.095,0.0015,monte_carlo
+beta_gutITS_bc_q_p,Gut fungi Bray-Curtis quartile P,S4_beta.csv,"site=='gutITS' and distance=='braycurtis' and model=='Quartile (unadjusted)' and term=='Q'",p,0.080,0.015,monte_carlo
+beta_gutITS_ait_q,Gut fungi Aitchison quartile R2,S4_beta.csv,"site=='gutITS' and distance=='aitchison' and model=='Quartile (unadjusted)' and term=='Q'",R2,0.068,0.0015,deterministic
+beta_gutITS_ait_upf_p,Gut fungi Aitchison UPF P,S4_beta.csv,"site=='gutITS' and distance=='aitchison' and model=='UPF% | age, sex (M1)' and term=='upf10'",p,0.55,0.02,monte_carlo
+beta_oralITS_bc_q,Oral fungi Bray-Curtis quartile R2,S4_beta.csv,"site=='oralITS' and distance=='braycurtis' and model=='Quartile (unadjusted)' and term=='Q'",R2,0.080,0.0015,monte_carlo
+beta_oralITS_ait_q,Oral fungi Aitchison quartile R2,S4_beta.csv,"site=='oralITS' and distance=='aitchison' and model=='Quartile (unadjusted)' and term=='Q'",R2,0.081,0.0015,deterministic
+beta_oralITS_ait_upf_p,Oral fungi Aitchison UPF P,S4_beta.csv,"site=='oralITS' and distance=='aitchison' and model=='UPF% | age, sex (M1)' and term=='upf10'",p,0.22,0.02,monte_carlo
+beta_oral16S_ait_upf,Oral bacteria Aitchison UPF R2,S4_beta.csv,"site=='oral16S' and distance=='aitchison' and model=='UPF% | age, sex (M1)' and term=='upf10'",R2,0.024,0.0015,deterministic
+alpha_gutITS_shannon_r,Gut fungal Shannon r,S3_alpha.csv,"site=='gutITS' and index=='shannon'",r,-0.31,0.015,monte_carlo
+alpha_oral16S_shannon_r,Oral bacteria Shannon r,S3_alpha.csv,"site=='oral16S' and index=='shannon'",r,-0.19,0.015,monte_carlo
+alpha_oral16S_chao1_r,Oral bacteria Chao1 r,S3_alpha.csv,"site=='oral16S' and index=='chao1'",r,-0.23,0.015,monte_carlo
+alpha_gutITS_chao1_run1_rho,Gut fungal Chao1 rho within run 1,S3_alpha.csv,"site=='gutITS' and index=='chao1'",run1_r,-0.41,0.015,monte_carlo
+alpha_gutITS_chao1_run_b,Gut fungal Chao1 run-adjusted beta,S3_alpha.csv,"site=='gutITS' and index=='chao1'",Mrun_b,-1.2,0.1,monte_carlo

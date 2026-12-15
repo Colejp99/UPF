@@ -1,0 +1,248 @@
+# Analysis configuration for upf-multiomics.
+# Paths are relative to the repository root unless absolute.
+
+seed: 2026
+
+paths:
+  metadata: data/UPF_Dataset_FINAL.xlsx          # participant-level file (xlsx or csv), one row per completer
+  corrections: data/corrections.csv               # documented transcription corrections (applied in step 01)
+  sequencing_runs: data/sequencing_runs.csv       # participant, site, run (written by step 0)
+  qiime_runs: data/qiime2_runs                    # per-run DADA2 outputs {site}_run{k}_table.qza, _rep_seqs.qza, _dada2_stats.qza
+  qiime_exports: data/qiime2_exports              # merged {site}_table.(qza|biom|tsv), {site}_taxonomy.(qza|tsv), {site}_rooted_tree.(qza|nwk)
+  metabolome: data/metabolomics/UPF_Young_FecalMetabolomics.xlsx
+  processed: data/processed
+  results: results
+  figures: figures
+
+missing_code: 999
+
+# ------------------------------------------------------------------ participant file columns
+columns:
+  id: Subject ID
+  upf_pct: "%UPF_3DAY"
+  age: Age
+  female: Gender (M=0, F=1)
+  energy: KCAL_3DAY
+  height_cm: Height
+  weight_kg: Weight (kg)
+  bmi: BMI
+  sample_id_pattern: '^(UPF\d{3})'               # maps sequencing / metabolomics sample IDs to participant IDs
+
+# Energy plausibility (Banna et al. 2017) and analytic-sample rules
+implausible_energy:
+  female: [600, 3500]
+  male: [800, 4200]
+goldberg: {lower: 1.003, upper: 2.395}           # EI:BMR (Schofield), PAL 1.55, 3 recording days, +/- 2 SD
+bmi_flag: 40
+quartile_cutpoints: [34, 50, 65]                 # Q1 < 34, Q2 34 to < 50, Q3 50 to < 65, Q4 >= 65 (% energy)
+high_low_cut: 50
+min_quartile_n: 10                               # prespecified: use the 50% split if any quartile has < 10
+
+# FPED added sugars are in teaspoon equivalents; FPED defines 1 tsp eq = 4.2 g of sugar.
+# (4.0 reproduces the added-sugar percentages printed in Supplementary Table 1; tests are unaffected.)
+added_sugar_g_per_tsp: 4.2
+
+# Blood pressure and heart-rate readings below these limits are treated as transcription errors and
+# excluded from the participant mean of the three readings.
+reading_limits: {sbp_min: 60, hr_min: 30}
+
+# ------------------------------------------------------------------ variable families
+# Diet: nutrient densities per 1,000 kcal and macronutrients as % of energy are derived in upf/data.py
+# from the ASA24 3-day mean columns named here.
+diet_source:
+  energy: KCAL_3DAY
+  protein_g: PROT_3DAY
+  fat_g: TFAT_3DAY
+  carb_g: CARB_3DAY
+  satfat_g: SFAT_3DAY
+  added_sugars_tsp: ADD_SUGARS_3DAY              # tsp equivalents (FPED); 1 tsp = 4.2 g
+  total_sugars_g: SUGR_3DAY
+  fiber_g: FIBE_3DAY
+  calcium_mg: CALC_3DAY
+  iron_mg: IRON_3DAY
+  magnesium_mg: MAGN_3DAY
+  phosphorus_mg: PHOS_3DAY
+  potassium_mg: POTA_3DAY
+  sodium_mg: SODI_3DAY
+  zinc_mg: ZINC_3DAY
+  vitamin_c_mg: VC_3DAY
+  folate_ug: FOLA_3DAY                           # total folate (ug). FDFE_3DAY gives dietary folate equivalents
+  vitamin_b12_ug: VB12_3DAY
+  vitamin_d_ug: VITD_3DAY
+  choline_mg: CHOLN_3DAY
+  fruits_cup: F_TOTAL_3DAY
+  vegetables_cup: V_TOTAL_3DAY
+  legumes_cup: V_LEGUMES_3DAY
+  whole_grains_oz: G_WHOLE_3DAY
+  refined_grains_oz: G_REFINED_3DAY
+  dairy_cup: D_TOTAL_3DAY
+  protein_foods_oz: PF_TOTAL_3DAY
+  cured_meat_oz: PF_CUREDMEAT_3DAY
+  oils_g: OILS_3DAY
+  hei: HEI
+
+diet:          # display name -> derived variable (30; BH family)
+  Energy (kcal/d): energy_kcal
+  Protein (%E): protein_pctE
+  Total fat (%E): fat_pctE
+  Carbohydrate (%E): carb_pctE
+  Saturated fat (%E): satfat_pctE
+  Added sugars (%E): added_sugars_pctE
+  Total sugars (g/1000 kcal): total_sugars_d
+  Fiber: fiber_d
+  Calcium: calcium_d
+  Iron: iron_d
+  Magnesium: magnesium_d
+  Phosphorus: phosphorus_d
+  Potassium: potassium_d
+  Sodium: sodium_d
+  Zinc: zinc_d
+  Vitamin C: vitamin_c_d
+  Folate: folate_d
+  Vitamin B12: vitamin_b12_d
+  Vitamin D: vitamin_d_d
+  Choline: choline_d
+  Fruits: fruits_d
+  Vegetables: vegetables_d
+  Legumes: legumes_d
+  Whole grains: whole_grains_d
+  Refined grains: refined_grains_d
+  Dairy: dairy_d
+  Protein foods: protein_foods_d
+  Cured meat: cured_meat_d
+  Oils: oils_d
+  HEI-2020: hei
+
+body_composition:   # 15; BH family
+  BMI: BMI
+  Weight: Weight (kg)
+  Waist: WaistAVG
+  Hip: HipAVG
+  Waist-to-hip ratio: whr
+  Waist-to-height ratio: whtr
+  Body fat %: BF%
+  FMI: fmi
+  Fat-free mass (kg): FFM (kg)
+  Fat-free mass %: ffm_pct
+  FFMI: ffmi
+  Total body water (L): TBW (L)
+  Total body water %: TBW%
+  Extracellular fluid (L): ECF (L)
+  Intracellular fluid (L): ICF (L)
+
+cardiometabolic:    # 4; BH family
+  Systolic BP: sbp
+  Diastolic BP: dbp
+  Heart rate: hr
+  HbA1c: A1C
+
+behavior:           # 12; BH family
+  GSRS total: GSRS Avg Score
+  GSRS reflux: GSRS_Reflux
+  GSRS abdominal pain: GSRS_AbdPain
+  GSRS indigestion: GSRS_Indigestion
+  GSRS diarrhea: GSRS_Diarrhea
+  GSRS constipation: GSRS_Constipation
+  GDST-25: GDST Score
+  GAD-7: GAD Score
+  PSS: PSS Score
+  PSQI: PSQI Score
+  MET-min/wk: MET_Min
+  WHO oral health: WHO_ORAL
+
+bp_readings:
+  sbp: [SBP1, SBP2, SBP3]
+  dbp: [DBP1, DBP2, DB3]
+  hr: [HR1, HR2, HR3]
+waist_hip: {waist: WaistAVG, hip: HipAVG}
+
+# Table 1 categorical variables: raw column, display grouping {display label: [raw codes]}.
+# Tests use the original questionnaire codes; groupings are for display only.
+table1_categorical:
+  Race and ethnicity:
+    column: Race
+    display: {White: [1], Black: [2], Asian: [4, 5, 6, 7, 8, 9, 10], Hispanic: [15]}
+  Highest education:
+    column: Education
+    display: {High school diploma or less: [1], Some college: [2], Bachelor's degree: [3], Graduate degree: [4, 5]}
+  Food security:
+    column: FoodSecurity
+    display: {Always enough to eat: [1], Sometimes or often not enough: [2, 3], Prefer not to answer: [4]}
+  Cooks at home:
+    column: CookHome
+    display: {Daily: [1], A few times per week: [2], Rarely or never: [3, 4]}
+  Fast food:
+    column: FastFood
+    display: {0-1 times per week: [1, 2], 2-4 times per week: [3], ">=5 times per week": [4]}
+ordinal_lifestyle: {Fast food frequency: FastFood, Cooking at home (1 = daily): CookHome}
+
+# Earlier dominant-genus fungal profile (relative abundances in the participant file)
+fungal_genus_profile:
+  gut: [Saccharomyces, Fungi_gen_Incertae_sedis, Candida, Aspergillus, Penicillium, Debaryomyces,
+        Sporobolomyces, Exophiala, Symmetrospora, Agaricus, Rhodotorula, Agaricomycetes_gen_Incertae_sedis,
+        Vishniacozyma, Cladosporium, Wallemia, Cyberlindnera, Peniophora, Cystobasidium, Kazachstania, Ciboria]
+  oral: [Fungi_gen_Incertae_sedis_Oral, Malassezia_Oral, Saccharomyces_Oral, Candida_Oral, Cladosporium_Oral,
+         Rhodotorula_Oral, Ascomycota_gen_Incertae_sedis_Oral, Curvularia_Oral, Symmetrospora_Oral,
+         Peniophora_Oral, Penicillium_Oral, Exophiala_Oral, Phaeosphaeriaceae_gen_Incertae_sedis_Oral,
+         Teratosphaeriaceae_Oral, Toxicocladosporium_Oral, Trametes_Oral, Pleosporaceae_gen_Incertae_sedis_Oral,
+         Aureobasidium_Oral, Graphostromataceae_gen_Incertae_sedis_Oral, Agaricomycetes_gen_Incertae_sedis_Oral]
+  # A participant whose profile sums to zero has no usable fecal ITS profile and is set to missing.
+  zero_sum_is_missing: true
+fungal_profile_chao1_column: Chao1_Fecal_Fungi    # ASV Chao1 from the earlier ITS run (Supplementary Fig. 3C)
+
+# ------------------------------------------------------------------ microbiome
+sites: [gut16S, oral16S, gutITS, oralITS]
+# Step 0: ITS ASVs that still carry primer or adapter sequence near their start come from reads whose
+# primer was not removed (anchored cutadapt trimming without --p-discard-untrimmed). remove: false keeps
+# them (as in the submitted analysis); config/config_adapter_removed.yaml drops them.
+adapter_screen:
+  motifs: [GTAGGTGAACCTGCGG, CTTGGTCATTTAGAGGAAGTAA, ACCGAGATCTACAC]   # ITS1 primer, ITS1F primer, Illumina P5 3' end
+  window: 120
+  remove: false
+site_suffix: {gut16S: "-F", oral16S: "-O", gutITS: "-F", oralITS: "-O"}
+rarefaction_depth: {gut16S: 22000, oral16S: 29000, gutITS: 1000, oralITS: 500}
+rarefaction_iterations: 100
+rclr_impute: false                               # robust Aitchison without OptSpace completion of zeros
+fungal_min_reads_nb: 100
+fungal_depth_sensitivity: [500, 2000]
+da_prevalence: 0.10
+pred_prevalence_bacteria: 0.20
+pred_prevalence_fungi: 0.10
+permutations_permanova: 9999
+permutations_metabolome: 4999
+permutations_screen: 999
+oral_apriori_genera:
+  caries: [Streptococcus, Lactobacillus, Bifidobacterium, Scardovia, Veillonella, Actinomyces]
+  periodontal: [Porphyromonas, Treponema, Tannerella, Fusobacterium, Filifactor, Prevotella]
+  health: [Rothia, Neisseria, Haemophilus, Corynebacterium, Kingella, Lautropia]
+
+feast: {em_iterations: 1000, coverage: 20000, null_runs: 10}
+
+# ------------------------------------------------------------------ metabolome
+metabolome:
+  mz_column: m/z
+  name_column: Name
+  formula_column: Formula
+  ion_column: Ion Notation
+  blank_columns: [DHB MATRIX, METHANOL SOLVENT CONTROL]
+  sample_prefix: UFP                             # sample columns; mapped to participant IDs by replacing with UPF
+  blank_fold: 3
+  blank_fold_sensitivity: 5
+  min_detection: 0.5
+  filter_samples: completers                     # detection and blank filters use all completers' samples
+
+# ------------------------------------------------------------------ prediction
+prediction:
+  outer_folds: 5
+  repeats: 10
+  permutations: 200
+  permutations_rf: 100
+  rf_trees: 200
+  ridge_alphas_log10: [-3, 4, 29]
+
+# ------------------------------------------------------------------ heatmaps (Fig. 6e, Supplementary Fig. 9)
+heatmap_host_variables: [UPF%, HEI-2020, Fiber, Potassium, Magnesium, Added sugars (%E), Protein (%E),
+                         Refined grains, Energy (kcal/d), BMI, FMI, Waist, HbA1c, Systolic BP,
+                         GSRS constipation, GDST-25, Age]
+top_feature_dietary: [Refined grains, Added sugars (%E), Fiber, HEI-2020]
+top_feature_host: [BMI, Waist, HbA1c, Systolic BP, GSRS constipation, GDST-25]

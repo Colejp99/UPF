@@ -1,0 +1,33 @@
+name: upf-multiomics
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.13
+  - numpy
+  - pandas
+  - scipy=1.18
+  - statsmodels=0.15
+  - scikit-learn=1.9
+  - scikit-bio=0.7.4
+  - scikit-posthocs
+  - matplotlib
+  - openpyxl
+  - pyyaml
+  - joblib
+  - biom-format
+  - h5py
+  - pytest
+  - r-base=4.3.3
+  - r-vegan=2.7.1
+  - r-jsonlite
+  - r-ape
+  - r-coin
+  - r-remotes
+  - r-ggthemes
+  - r-rcpparmadillo
+  - bioconductor-ancombc=2.4.0
+  - bioconductor-maaslin2=1.18.0
+  - bioconductor-treesummarizedexperiment
+  # FEAST 0.1.0 is installed from GitHub: Rscript -e 'remotes::install_github("cozygene/FEAST")'
+  # LEfSe 1.1.2 (exploratory LEfSe in step 6) needs its own environment: conda create -n lefse -c bioconda lefse=1.1.2
